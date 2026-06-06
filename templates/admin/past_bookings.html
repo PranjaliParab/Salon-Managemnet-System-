@@ -1,0 +1,86 @@
+{% extends 'admin/admin_base.html' %}
+{% block heading %}Past Appointments{% endblock %}
+{% block content %}
+
+<!-- Summary cards -->
+<div class="stat-row">
+  <div class="stat-card">
+    <div class="ic gold"><i class="fa-solid fa-clock-rotate-left"></i></div>
+    <div><div class="num">{{ stats.total or 0 }}</div><div class="lbl">Total Past</div></div>
+  </div>
+  <div class="stat-card">
+    <div class="ic"><i class="fa-solid fa-circle-check"></i></div>
+    <div><div class="num">{{ stats.completed or 0 }}</div><div class="lbl">Completed</div></div>
+  </div>
+  <div class="stat-card">
+    <div class="ic"><i class="fa-solid fa-ban"></i></div>
+    <div><div class="num">{{ (stats.cancelled or 0) + (stats.rejected or 0) }}</div><div class="lbl">Cancelled / Rejected</div></div>
+  </div>
+  <div class="stat-card">
+    <div class="ic gold"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+    <div><div class="num">₹{{ '%.0f'|format(earned) }}</div><div class="lbl">Earned (Paid)</div></div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="panel-head" style="flex-wrap:wrap;gap:10px">
+    <h3>History ({{ bookings|length }})</h3>
+    <form method="get" style="display:flex;gap:8px;flex-wrap:wrap">
+      <input type="text" name="q" value="{{ q }}" placeholder="Search name / email / phone" class="ainput">
+      <input type="month" name="month" value="{{ month }}" class="ainput">
+      <select name="status" class="ainput">
+        <option value="">All status</option>
+        {% for s in ['Completed','Cancelled','Rejected','Accepted','Pending'] %}
+          <option value="{{ s }}" {% if status==s %}selected{% endif %}>{{ s }}</option>
+        {% endfor %}
+      </select>
+      <button class="abtn abtn-gold abtn-sm">Filter</button>
+      <a href="{{ url_for('admin_past_bookings') }}" class="abtn abtn-ghost abtn-sm">Clear</a>
+    </form>
+  </div>
+
+  <div class="atable-wrap">
+    <table class="atable">
+      <thead>
+        <tr>
+          <th>#</th><th>Customer</th><th>Contact</th><th>Service</th>
+          <th>Stylist</th><th>Date</th><th>Time</th>
+          <th>Amount</th><th>Payment</th><th>Status</th><th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for b in bookings %}
+        <tr>
+          <td>#{{ b.id }}</td>
+          <td><strong>{{ b.full_name }}</strong></td>
+          <td>
+            <small style="color:#bbb">
+              {{ b.email or '—' }}<br>{{ b.phone or '—' }}
+            </small>
+          </td>
+          <td>{{ b.service_name or '—' }}</td>
+          <td>{{ b.staff_name or 'Any' }}</td>
+          <td>{{ b.booking_date }}</td>
+          <td>{{ b.booking_time }}</td>
+          <td>{% if b.service_price %}₹{{ b.service_price }}{% else %}—{% endif %}</td>
+          <td>
+            {% if b.payment_status %}
+              <span class="abadge {{ b.payment_status|lower }}">{{ b.payment_status }}</span>
+            {% else %}—{% endif %}
+          </td>
+          <td><span class="abadge {{ b.status|lower }}">{{ b.status }}</span></td>
+          <td>
+            <a href="{{ url_for('admin_booking_detail', bid=b.id) }}" class="abtn abtn-ghost abtn-sm"><i class="fa-solid fa-eye"></i></a>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="11" style="text-align:center;color:#777;padding:30px">
+          No past appointments yet.
+        </td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}

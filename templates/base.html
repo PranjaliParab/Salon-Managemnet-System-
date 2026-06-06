@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>{% block title %}{{ site.site_name }}{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+{% block head %}{% endblock %}
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container nav-wrap">
+    <a href="{{ url_for('index') }}" class="logo">Royelle <span>Salon</span></a>
+    <button class="nav-toggle"><i class="fa-solid fa-bars"></i></button>
+    <ul class="nav-links">
+      <li><a href="{{ url_for('index') }}">Home</a></li>
+      <li><a href="{{ url_for('about') }}">About</a></li>
+      <li><a href="{{ url_for('services') }}">Services</a></li>
+      <li><a href="{{ url_for('stylists') }}">Stylists</a></li>
+      <li><a href="{{ url_for('gallery') }}">Gallery</a></li>
+      <li><a href="{{ url_for('contact') }}">Contact</a></li>
+      {% if session.user_id %}
+        <li><a href="{{ url_for('profile') }}"><i class="fa-regular fa-user"></i> {{ session.user_name }}</a></li>
+        <li><a href="{{ url_for('logout') }}" class="btn btn-outline" style="padding:8px 18px">Logout</a></li>
+      {% else %}
+        <li><a href="{{ url_for('login') }}" class="btn btn-gold" style="padding:10px 22px">Login</a></li>
+      {% endif %}
+    </ul>
+  </div>
+</nav>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+  <div class="flash-wrap">
+    {% for cat, msg in messages %}
+      <div class="flash {{ cat }}">{{ msg }}</div>
+    {% endfor %}
+  </div>
+  {% endif %}
+{% endwith %}
+
+{% block content %}{% endblock %}
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <a href="{{ url_for('index') }}" class="logo">Royelle<span>Salon</span></a>
+        <p style="margin-top:14px;color:#aaa;max-width:340px">
+          A premium destination for hair, skin and bridal beauty. Experience luxury, walk out radiant.
+        </p>
+        <div class="socials">
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <a href="{{ url_for('about') }}">About</a>
+        <a href="{{ url_for('services') }}">Services</a>
+        <a href="{{ url_for('stylists') }}">Stylists</a>
+        <a href="{{ url_for('gallery') }}">Gallery</a>
+      </div>
+      <div>
+        <h4>Account</h4>
+        <a href="{{ url_for('login') }}">Login</a>
+        <a href="{{ url_for('register') }}">Register</a>
+        <a href="{{ url_for('booking') }}">Book Appointment</a>
+        <a href="{{ url_for('feedback') }}">Feedback</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <a><i class="fa-solid fa-location-dot"></i> {{ site.address or 'Mumbai, India' }}</a>
+        <a><i class="fa-solid fa-phone"></i> {{ site.phone }}</a>
+        <a><i class="fa-solid fa-envelope"></i> {{ site.email }}</a>
+        <a><i class="fa-regular fa-clock"></i> {{ site.opening_hours }}</a>
+      </div>
+    </div>
+    <div class="copyright">
+      &copy; {{ current_year }} {{ site.site_name }}. All rights reserved. &nbsp;|&nbsp;
+      <a href="{{ url_for('admin_login') }}" style="color:#666">Admin</a>
+    </div>
+  </div>
+</footer>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

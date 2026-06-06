@@ -1,0 +1,37 @@
+{% extends 'admin/admin_base.html' %}
+{% block heading %}Reviews{% endblock %}
+{% block content %}
+
+<div class="panel">
+  <div class="panel-head"><h3>Customer Reviews ({{ reviews|length }})</h3></div>
+  <div class="atable-wrap">
+    <table class="atable">
+      <thead>
+        <tr><th>#</th><th>Name</th><th>Rating</th><th>Message</th><th>Date</th><th>Visible</th><th>Actions</th></tr>
+      </thead>
+      <tbody>
+        {% for r in reviews %}
+        <tr>
+          <td>{{ r.id }}</td>
+          <td>{{ r.name }}</td>
+          <td><span style="color:#d4af37">{% for i in range(r.rating) %}★{% endfor %}</span></td>
+          <td style="max-width:380px">{{ r.message }}</td>
+          <td>{{ r.created_at.strftime('%d %b %Y') if r.created_at else '—' }}</td>
+          <td>
+            {% if r.is_visible %}<span class="abadge accepted">Visible</span>
+            {% else %}<span class="abadge rejected">Hidden</span>{% endif %}
+          </td>
+          <td style="white-space:nowrap">
+            <a href="{{ url_for('admin_toggle_review', rid=r.id) }}" class="abtn abtn-ghost abtn-sm">Toggle</a>
+            <a href="{{ url_for('admin_delete_review', rid=r.id) }}"
+               onclick="return confirm('Delete review?')"
+               class="abtn abtn-danger abtn-sm">Delete</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}

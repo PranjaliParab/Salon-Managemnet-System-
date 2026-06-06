@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>{% block title %}Admin - {{ site.site_name }}{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+{% block head %}{% endblock %}
+</head>
+<body class="admin">
+
+<aside class="sidebar">
+  <div class="brand">Luxury<span>Admin</span></div>
+  <nav>
+    <a href="{{ url_for('admin_dashboard') }}"  class="{% if request.endpoint=='admin_dashboard' %}active{% endif %}"><i class="fa-solid fa-gauge"></i> Dashboard</a>
+    <a href="{{ url_for('admin_users') }}"      class="{% if request.endpoint=='admin_users' %}active{% endif %}"><i class="fa-solid fa-users"></i> Customers</a>
+    <a href="{{ url_for('admin_bookings') }}"   class="{% if request.endpoint in ['admin_bookings','admin_booking_detail'] %}active{% endif %}"><i class="fa-solid fa-calendar-check"></i> Bookings</a>
+    <a href="{{ url_for('admin_past_bookings') }}" class="{% if request.endpoint=='admin_past_bookings' %}active{% endif %}"><i class="fa-solid fa-clock-rotate-left"></i> Past Appointments</a>
+    <a href="{{ url_for('admin_services') }}"   class="{% if request.endpoint=='admin_services' %}active{% endif %}"><i class="fa-solid fa-scissors"></i> Services</a>
+    <a href="{{ url_for('admin_staff') }}"      class="{% if request.endpoint=='admin_staff' %}active{% endif %}"><i class="fa-solid fa-user-tie"></i> Staff</a>
+    <a href="{{ url_for('admin_payments') }}"   class="{% if request.endpoint=='admin_payments' %}active{% endif %}"><i class="fa-solid fa-credit-card"></i> Payments</a>
+    <a href="{{ url_for('admin_feedbacks') }}"  class="{% if request.endpoint=='admin_feedbacks' %}active{% endif %}"><i class="fa-solid fa-star"></i> Reviews</a>
+    <a href="{{ url_for('admin_reports') }}"    class="{% if request.endpoint=='admin_reports' %}active{% endif %}"><i class="fa-solid fa-chart-line"></i> Reports</a>
+    <a href="{{ url_for('admin_settings') }}"   class="{% if request.endpoint=='admin_settings' %}active{% endif %}"><i class="fa-solid fa-gear"></i> Settings</a>
+  </nav>
+  <a href="{{ url_for('admin_logout') }}" class="logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+</aside>
+
+<div class="main">
+  <div class="topbar">
+    <div style="display:flex;align-items:center;gap:14px">
+      <button class="menu-btn"><i class="fa-solid fa-bars"></i></button>
+      <h1>{% block heading %}Dashboard{% endblock %}</h1>
+    </div>
+    <div class="admin-info">
+      <div class="avatar">{{ (session.admin_username or 'A')[0]|upper }}</div>
+      <span>{{ session.admin_username }}</span>
+    </div>
+  </div>
+
+  <div class="content">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for cat, msg in messages %}
+        <div class="aflash {{ cat }}">{{ msg }}</div>
+      {% endfor %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

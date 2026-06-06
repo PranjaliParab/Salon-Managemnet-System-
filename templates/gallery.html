@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Gallery - {{ site.site_name }}{% endblock %}
+{% block content %}
+
+<section class="page-head">
+  <div class="container">
+    <h1>Our Gallery</h1>
+    <p>A glimpse into our world of beauty.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="gallery-grid">
+      {% set imgs = [
+        'https://images.unsplash.com/photo-1560066984-138dadb4c035?w=800',
+        'https://images.unsplash.com/photo-1522337660859-02fbefca4702?w=800',
+        'https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=800',
+        'https://images.unsplash.com/photo-1607779097040-26e80aa78e66?w=800',
+        'https://images.unsplash.com/photo-1457972729786-0411a3b2b626?w=800',
+        'https://images.unsplash.com/photo-1519014816548-bf5fe059798b?w=800',
+        'https://images.unsplash.com/photo-1560869713-7d0a29430803?w=800',
+        'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=800',
+        'https://images.unsplash.com/photo-1522337094846-8a818192de1f?w=800'
+      ] %}
+      {% for url in imgs %}
+        <div class="item"><img src="{{ url }}" alt="Salon work"></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}

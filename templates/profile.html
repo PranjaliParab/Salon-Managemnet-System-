@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% block title %}My Profile - {{ site.site_name }}{% endblock %}
+{% block content %}
+
+<section class="page-head">
+  <div class="container">
+    <h1>Welcome, {{ user.name.split()[0] }}!</h1>
+    <p>Manage your appointments and profile.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container grid grid-2" style="align-items:flex-start">
+
+    <!-- Profile -->
+    <div class="form-card" style="max-width:none">
+      <h2>Edit Profile</h2>
+      <p class="lead">Update your personal info.</p>
+      <form method="POST">
+        <div class="form-group">
+          <label>Name</label>
+          <input type="text" name="name" value="{{ user.name }}" required>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" value="{{ user.email }}" disabled>
+        </div>
+        <div class="form-group">
+          <label>Phone</label>
+          <input type="tel" name="phone" value="{{ user.phone or '' }}">
+        </div>
+        <div class="form-group">
+          <label>Address</label>
+          <textarea name="address" rows="3">{{ user.address or '' }}</textarea>
+        </div>
+        <button class="btn btn-gold btn-block">Save Changes</button>
+      </form>
+    </div>
+
+    <!-- Quick Stats / Upcoming -->
+    <div>
+      <div class="form-card" style="max-width:none;margin-bottom:24px;text-align:center">
+        <div style="font-size:3rem;color:var(--gold)"><i class="fa-solid fa-calendar-check"></i></div>
+        <h2 style="margin:10px 0">{{ upcoming|length }} Upcoming</h2>
+        <p style="color:var(--grey)">Appointments scheduled.</p>
+        <a href="{{ url_for('booking') }}" class="btn btn-gold" style="margin-top:14px">+ New Booking</a>
+        <a href="{{ url_for('my_bookings') }}" class="btn btn-outline" style="margin-top:14px">All Bookings</a>
+      </div>
+
+      <div class="form-card" style="max-width:none">
+        <h3 style="font-family:var(--font-head);color:#fff;margin-bottom:16px">Upcoming Appointments</h3>
+        {% if upcoming %}
+          {% for b in upcoming %}
+          <div style="padding:14px 0;border-bottom:1px solid var(--line)">
+            <div style="display:flex;justify-content:space-between">
+              <strong style="color:#fff">{{ b.service_name or 'Service' }}</strong>
+              <span class="badge {{ b.status|lower }}">{{ b.status }}</span>
+            </div>
+            <small style="color:var(--grey)">
+              {{ b.booking_date }} at {{ b.booking_time }} • Stylist: {{ b.staff_name or 'Any' }}
+            </small>
+          </div>
+          {% endfor %}
+        {% else %}
+          <p style="color:var(--grey)">No upcoming appointments. <a href="{{ url_for('booking') }}" style="color:var(--gold)">Book one now</a>.</p>
+        {% endif %}
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}

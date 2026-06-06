@@ -1,0 +1,179 @@
+/* =========================================================
+   Admin Dashboard - Dark Premium UI
+   ========================================================= */
+:root{
+  --abg:#0e1116;
+  --asurface:#161b22;
+  --asurface-2:#1d2330;
+  --aborder:rgba(212,175,55,.18);
+  --agold:#d4af37;
+  --agold-2:#f5d76e;
+  --atext:#e6e6e6;
+  --amuted:#8a93a6;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body.admin{
+  font-family:'Poppins',sans-serif;background:var(--abg);color:var(--atext);min-height:100vh;display:flex;
+}
+a{color:inherit;text-decoration:none}
+
+/* ---- Sidebar ---- */
+.sidebar{
+  width:260px;background:#0a0d12;border-right:1px solid var(--aborder);
+  position:fixed;top:0;bottom:0;left:0;padding:24px 18px;display:flex;flex-direction:column;z-index:20;
+}
+.sidebar .brand{
+  font-family:'Playfair Display',serif;font-size:1.4rem;color:#fff;
+  letter-spacing:1.5px;padding:0 8px 22px;border-bottom:1px solid var(--aborder);
+}
+.sidebar .brand span{color:var(--agold)}
+.sidebar nav{margin-top:18px;flex:1;display:flex;flex-direction:column;gap:4px;overflow-y:auto}
+.sidebar nav a{
+  display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:10px;
+  color:#bdbdbd;font-size:.92rem;transition:.25s;
+}
+.sidebar nav a:hover,.sidebar nav a.active{
+  background:linear-gradient(90deg,rgba(212,175,55,.18),transparent);
+  color:var(--agold);
+}
+.sidebar nav a i{width:18px;text-align:center}
+.sidebar .logout{
+  margin-top:auto;padding:12px;border-radius:10px;background:rgba(255,70,70,.1);
+  color:#ff7575;text-align:center;font-size:.9rem;
+}
+.sidebar .logout:hover{background:rgba(255,70,70,.18)}
+
+/* ---- Main ---- */
+.main{margin-left:260px;flex:1;display:flex;flex-direction:column;min-height:100vh}
+.topbar{
+  background:var(--asurface);padding:16px 30px;border-bottom:1px solid var(--aborder);
+  display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;
+}
+.topbar h1{font-family:'Playfair Display',serif;font-size:1.4rem;color:#fff}
+.topbar .admin-info{display:flex;align-items:center;gap:12px;color:#ccc;font-size:.9rem}
+.topbar .avatar{
+  width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--agold),#b8902b);
+  display:flex;align-items:center;justify-content:center;color:#111;font-weight:600;
+}
+.content{padding:30px;flex:1}
+
+/* ---- Stat cards ---- */
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-bottom:30px}
+.stat{
+  background:var(--asurface);border:1px solid var(--aborder);border-radius:14px;padding:22px;
+  position:relative;overflow:hidden;transition:.3s;
+}
+.stat:hover{transform:translateY(-4px);border-color:var(--agold)}
+.stat .label{color:var(--amuted);font-size:.78rem;letter-spacing:1px;text-transform:uppercase}
+.stat .value{font-family:'Playfair Display',serif;font-size:2rem;color:#fff;margin-top:8px}
+.stat .icon{
+  position:absolute;right:16px;top:50%;transform:translateY(-50%);
+  width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,rgba(212,175,55,.25),rgba(212,175,55,.05));color:var(--agold);font-size:1.2rem;
+}
+
+/* ---- Panel / Card ---- */
+.panel{
+  background:var(--asurface);border:1px solid var(--aborder);
+  border-radius:14px;padding:24px;margin-bottom:24px;
+}
+.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;flex-wrap:wrap;gap:10px}
+.panel-head h3{font-family:'Playfair Display',serif;font-size:1.2rem;color:#fff}
+
+/* ---- Tables ---- */
+.atable-wrap{overflow-x:auto}
+.atable{width:100%;border-collapse:collapse}
+.atable th,.atable td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--aborder);font-size:.88rem}
+.atable th{color:var(--agold);font-size:.74rem;letter-spacing:1px;text-transform:uppercase;background:rgba(212,175,55,.05)}
+.atable tr:hover{background:rgba(212,175,55,.04)}
+
+/* ---- Buttons ---- */
+.abtn{
+  display:inline-block;padding:8px 16px;border-radius:8px;font-size:.78rem;
+  letter-spacing:.5px;text-transform:uppercase;cursor:pointer;border:none;transition:.25s;
+}
+.abtn-gold{background:linear-gradient(135deg,var(--agold),#b8902b);color:#111}
+.abtn-gold:hover{box-shadow:0 6px 16px rgba(212,175,55,.4)}
+.abtn-ghost{background:transparent;color:var(--agold);border:1px solid var(--agold)}
+.abtn-ghost:hover{background:var(--agold);color:#111}
+.abtn-danger{background:rgba(255,70,70,.15);color:#ff7575;border:1px solid rgba(255,70,70,.4)}
+.abtn-danger:hover{background:#ff4646;color:#fff}
+.abtn-sm{padding:5px 10px;font-size:.7rem}
+
+/* ---- Forms ---- */
+.afield{margin-bottom:14px}
+.afield label{display:block;font-size:.78rem;color:#ccc;letter-spacing:.5px;margin-bottom:6px;text-transform:uppercase}
+.afield input,.afield select,.afield textarea{
+  width:100%;padding:11px 14px;background:var(--asurface-2);border:1px solid var(--aborder);
+  border-radius:8px;color:#fff;font-family:inherit;font-size:.9rem;
+}
+.afield input:focus,.afield select:focus,.afield textarea:focus{outline:none;border-color:var(--agold)}
+.afield select option{background:var(--asurface-2)}
+.afgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+/* ---- Badges ---- */
+.abadge{padding:4px 10px;border-radius:50px;font-size:.7rem;letter-spacing:.5px;text-transform:uppercase}
+.abadge.pending{background:rgba(255,180,0,.15);color:#ffb400}
+.abadge.accepted,.abadge.paid{background:rgba(0,200,120,.15);color:#00c878}
+.abadge.rejected,.abadge.cancelled{background:rgba(255,70,70,.15);color:#ff4646}
+.abadge.completed{background:rgba(120,150,255,.15);color:#789bff}
+
+/* ---- Login ---- */
+.alogin-page{
+  width:100%;min-height:100vh;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(ellipse at top,#1a1f2b,#06080c);padding:20px;
+}
+.alogin{
+  background:var(--asurface);border:1px solid var(--aborder);border-radius:16px;
+  padding:42px;width:100%;max-width:420px;backdrop-filter:blur(10px);
+}
+.alogin h2{font-family:'Playfair Display',serif;text-align:center;color:#fff;margin-bottom:6px}
+.alogin .lead{text-align:center;color:var(--amuted);margin-bottom:26px;font-size:.9rem}
+.alogin .seed-info{
+  margin-top:18px;padding:10px;border-radius:8px;background:rgba(212,175,55,.07);
+  color:#ccc;font-size:.78rem;text-align:center;border:1px dashed var(--aborder);
+}
+
+/* ---- Flash (admin) ---- */
+.aflash{padding:12px 18px;border-radius:8px;margin-bottom:16px;font-size:.88rem;border:1px solid var(--aborder)}
+.aflash.success{background:rgba(0,200,120,.12);border-color:#00c878;color:#9affc8}
+.aflash.danger {background:rgba(255,70,70,.12);border-color:#ff4646;color:#ff9c9c}
+.aflash.warning{background:rgba(255,180,0,.12);border-color:#ffb400;color:#ffd980}
+.aflash.info   {background:rgba(120,150,255,.12);border-color:#789bff;color:#bcccff}
+
+/* ---- Responsive ---- */
+@media (max-width:1100px){
+  .stats{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:850px){
+  .sidebar{transform:translateX(-100%);transition:.3s}
+  .sidebar.open{transform:translateX(0)}
+  .main{margin-left:0}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .afgrid{grid-template-columns:1fr}
+  .menu-btn{display:inline-flex !important}
+}
+.menu-btn{display:none;background:none;border:1px solid var(--aborder);color:var(--agold);
+  padding:8px 12px;border-radius:8px;cursor:pointer}
+
+/* ===== Bookings extras ===== */
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs .tab{padding:8px 16px;border:1px solid var(--aborder);border-radius:8px;
+  color:#bbb;text-decoration:none;font-size:13px;transition:.25s}
+.tabs .tab:hover{border-color:var(--agold);color:#fff}
+.tabs .tab.on{background:linear-gradient(135deg,#d4af37,#f5d76e);color:#0b0b0b;
+  border-color:transparent;font-weight:600}
+
+.ainput{background:#1a1a1a;border:1px solid var(--aborder);color:#eee;
+  padding:8px 12px;border-radius:8px;font-size:13px;font-family:inherit}
+.ainput:focus{outline:none;border-color:var(--agold)}
+
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:900px){.detail-grid{grid-template-columns:1fr}}
+
+.kv{display:flex;flex-direction:column;gap:10px;padding:6px 0}
+.kv > div{display:grid;grid-template-columns:140px 1fr;gap:10px;
+  padding:8px 0;border-bottom:1px dashed #2a2a2a}
+.kv > div:last-child{border-bottom:none}
+.kv span{color:#888;font-size:13px;text-transform:uppercase;letter-spacing:.5px}
+.kv strong{color:#eee;font-weight:500}

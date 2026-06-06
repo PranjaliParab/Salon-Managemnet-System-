@@ -1,0 +1,68 @@
+{% extends 'admin/admin_base.html' %}
+{% block heading %}Services{% endblock %}
+{% block content %}
+
+<div class="panel">
+  <div class="panel-head"><h3>Add New Service</h3></div>
+  <form method="POST">
+    <div class="afgrid">
+      <div class="afield"><label>Service Name</label><input type="text" name="name" required></div>
+      <div class="afield"><label>Category</label><input type="text" name="category" placeholder="Haircut, Facial..."></div>
+    </div>
+    <div class="afgrid">
+      <div class="afield"><label>Price (₹)</label><input type="number" step="0.01" name="price" required></div>
+      <div class="afield"><label>Duration (minutes)</label><input type="number" name="duration_min" value="60"></div>
+    </div>
+    <div class="afield"><label>Image URL</label><input type="text" name="image" placeholder="https://..."></div>
+    <div class="afield"><label>Description</label><textarea name="description" rows="3"></textarea></div>
+    <button class="abtn abtn-gold"><i class="fa-solid fa-plus"></i> Add Service</button>
+  </form>
+</div>
+
+<div class="panel">
+  <div class="panel-head"><h3>All Services ({{ services|length }})</h3></div>
+  <div class="atable-wrap">
+    <table class="atable">
+      <thead>
+        <tr><th>#</th><th>Image</th><th>Name</th><th>Category</th><th>Price</th><th>Duration</th><th>Actions</th></tr>
+      </thead>
+      <tbody>
+        {% for s in services %}
+        <tr>
+          <td>{{ s.id }}</td>
+          <td><img src="{{ s.image or 'https://via.placeholder.com/60' }}" style="width:50px;height:50px;border-radius:8px;object-fit:cover"></td>
+          <td>{{ s.name }}</td>
+          <td>{{ s.category }}</td>
+          <td>₹{{ '%.0f'|format(s.price) }}</td>
+          <td>{{ s.duration_min }} min</td>
+          <td style="white-space:nowrap">
+            <button class="abtn abtn-ghost abtn-sm" onclick="document.getElementById('edit-{{s.id}}').style.display='block'">Edit</button>
+            <a href="{{ url_for('admin_delete_service', sid=s.id) }}"
+               onclick="return confirm('Delete service?')"
+               class="abtn abtn-danger abtn-sm">Delete</a>
+          </td>
+        </tr>
+        <tr id="edit-{{s.id}}" style="display:none;background:rgba(212,175,55,.04)">
+          <td colspan="7">
+            <form method="POST" action="{{ url_for('admin_edit_service', sid=s.id) }}">
+              <div class="afgrid">
+                <div class="afield"><label>Name</label><input type="text" name="name" value="{{ s.name }}" required></div>
+                <div class="afield"><label>Category</label><input type="text" name="category" value="{{ s.category }}"></div>
+              </div>
+              <div class="afgrid">
+                <div class="afield"><label>Price</label><input type="number" step="0.01" name="price" value="{{ s.price }}" required></div>
+                <div class="afield"><label>Duration</label><input type="number" name="duration_min" value="{{ s.duration_min }}"></div>
+              </div>
+              <div class="afield"><label>Image</label><input type="text" name="image" value="{{ s.image or '' }}"></div>
+              <div class="afield"><label>Description</label><textarea name="description" rows="2">{{ s.description or '' }}</textarea></div>
+              <button class="abtn abtn-gold abtn-sm">Save</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}

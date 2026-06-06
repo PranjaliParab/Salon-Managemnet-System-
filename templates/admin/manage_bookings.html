@@ -1,0 +1,105 @@
+{% extends 'admin/admin_base.html' %}
+{% block heading %}Appointments{% endblock %}
+{% block content %}
+
+<!-- Quick stat cards -->
+<div class="stat-row">
+  <div class="stat-card">
+    <div class="ic gold"><i class="fa-solid fa-calendar-day"></i></div>
+    <div><div class="num">{{ today_count }}</div><div class="lbl">Today</div></div>
+  </div>
+  <div class="stat-card">
+    <div class="ic"><i class="fa-solid fa-calendar-plus"></i></div>
+    <div><div class="num">{{ upcoming_count }}</div><div class="lbl">Upcoming</div></div>
+  </div>
+  <div class="stat-card">
+    <div class="ic"><i class="fa-solid fa-hourglass-half"></i></div>
+    <div><div class="num">{{ pending_count }}</div><div class="lbl">Pending Approval</div></div>
+  </div>
+  <div class="stat-card">
+    <div class="ic"><i class="fa-solid fa-clock-rotate-left"></i></div>
+    <div>
+      <div class="num">{{ past_count }}</div>
+      <div class="lbl"><a href="{{ url_for('admin_past_bookings') }}" style="color:#d4af37">View past →</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- Tabs + filters -->
+<div class="panel">
+  <div class="panel-head" style="flex-wrap:wrap;gap:10px">
+    <div class="tabs">
+      <a href="{{ url_for('admin_bookings', view='all') }}"      class="tab {% if view=='all' %}on{% endif %}">All Active</a>
+      <a href="{{ url_for('admin_bookings', view='today') }}"    class="tab {% if view=='today' %}on{% endif %}">Today</a>
+      <a href="{{ url_for('admin_bookings', view='upcoming') }}" class="tab {% if view=='upcoming' %}on{% endif %}">Upcoming</a>
+    </div>
+    <form method="get" style="display:flex;gap:8px;flex-wrap:wrap">
+      <input type="hidden" name="view" value="{{ view }}">
+      <input type="text" name="q" value="{{ q }}" placeholder="Search name / email / phone" class="ainput">
+      <select name="status" class="ainput">
+        <option value="">All status</option>
+        {% for s in ['Pending','Accepted','Completed','Rejected','Cancelled'] %}
+          <option value="{{ s }}" {% if status==s %}selected{% endif %}>{{ s }}</option>
+        {% endfor %}
+      </select>
+      <button class="abtn abtn-gold abtn-sm">Filter</button>
+    </form>
+  </div>
+
+  <div class="atable-wrap">
+    <table class="atable">
+      <thead>
+        <tr>
+          <th>#</th><th>Customer</th><th>Contact</th><th>Service</th>
+          <th>Stylist</th><th>Date</th><th>Time</th>
+          <th>Payment</th><th>Status</th><th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for b in bookings %}
+        <tr>
+          <td>#{{ b.id }}</td>
+          <td>
+            <strong>{{ b.full_name }}</strong>
+            {% if b.customer and b.customer != b.full_name %}
+              <br><small style="color:#aaa">acc: {{ b.customer }}</small>
+            {% endif %}
+          </td>
+          <td>
+            <small style="color:#bbb">
+              <i class="fa-solid fa-envelope"></i> {{ b.email or '—' }}<br>
+              <i class="fa-solid fa-phone"></i> {{ b.phone or '—' }}
+            </small>
+          </td>
+          <td>
+            {{ b.service_name or '—' }}
+            {% if b.service_price %}<br><small style="color:#d4af37">₹{{ b.service_price }} · {{ b.duration_min }}m</small>{% endif %}
+          </td>
+          <td>{{ b.staff_name or 'Any' }}</td>
+          <td>{{ b.booking_date }}</td>
+          <td>{{ b.booking_time }}</td>
+          <td>
+            {% if b.payment_status %}
+              <span class="abadge {{ b.payment_status|lower }}">{{ b.payment_status }}</span>
+              {% if b.payment_amount %}<br><small>₹{{ b.payment_amount }}</small>{% endif %}
+            {% else %}—{% endif %}
+          </td>
+          <td><span class="abadge {{ b.status|lower }}">{{ b.status }}</span></td>
+          <td style="white-space:nowrap">
+            <a href="{{ url_for('admin_booking_detail', bid=b.id) }}" class="abtn abtn-ghost abtn-sm" title="View full details"><i class="fa-solid fa-eye"></i></a>
+            <a href="{{ url_for('admin_update_booking', bid=b.id, status='Accepted') }}"  class="abtn abtn-gold abtn-sm">Accept</a>
+            <a href="{{ url_for('admin_update_booking', bid=b.id, status='Rejected') }}"  class="abtn abtn-danger abtn-sm">Reject</a>
+            <a href="{{ url_for('admin_update_booking', bid=b.id, status='Completed') }}" class="abtn abtn-ghost abtn-sm">Done</a>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="10" style="text-align:center;color:#777;padding:30px">
+          No appointments found for this view.
+        </td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}

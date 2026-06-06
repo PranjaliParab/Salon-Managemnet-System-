@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Login - {{ site.site_name }}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<div class="alogin-page">
+  <form method="POST" class="alogin">
+    <h2>Admin Portal</h2>
+    <p class="lead">Sign in to manage Royelle Salon</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for cat, msg in messages %}
+        <div class="aflash {{ cat }}">{{ msg }}</div>
+      {% endfor %}
+    {% endwith %}
+
+    <div class="afield">
+      <label>Username</label>
+      <input type="text" name="username" required autofocus>
+    </div>
+    <div class="afield">
+      <label>Password</label>
+      <input type="password" name="password" required>
+    </div>
+    <button class="abtn abtn-gold" style="width:100%;padding:13px;font-size:.85rem">
+      <i class="fa-solid fa-right-to-bracket"></i> Sign In
+    </button>
+
+    <div class="seed-info">Default credentials → <strong>admin / admin123</strong></div>
+    <p style="text-align:center;margin-top:14px;font-size:.85rem">
+      <a href="{{ url_for('index') }}" style="color:#5a5858">← Back to website</a>
+    </p>
+  </form>
+</div>
+</body>
+</html>

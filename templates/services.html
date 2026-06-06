@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Services - {{ site.site_name }}{% endblock %}
+{% block content %}
+
+<section class="page-head">
+  <div class="container">
+    <h1>Our Services</h1>
+    <p>Curated treatments to bring out your finest self.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="grid grid-3">
+      {% for s in services %}
+      <div class="card">
+        <img src="{{ s.image }}" alt="{{ s.name }}">
+        <div class="card-body">
+          <span class="cat">{{ s.category }}</span>
+          <h3>{{ s.name }}</h3>
+          <p>{{ s.description }}</p>
+          <div class="card-footer">
+            <span class="price">₹{{ '%.0f'|format(s.price) }}</span>
+            <a href="{{ url_for('booking') }}" class="btn btn-gold" style="padding:10px 20px;font-size:.75rem">Book Now</a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}

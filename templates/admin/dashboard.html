@@ -1,0 +1,96 @@
+{% extends 'admin/admin_base.html' %}
+{% block heading %}Dashboard{% endblock %}
+{% block content %}
+
+<div class="stats">
+  <div class="stat">
+    <div class="label">Total Customers</div>
+    <div class="value">{{ total_customers }}</div>
+    <div class="icon"><i class="fa-solid fa-users"></i></div>
+  </div>
+  <div class="stat">
+    <div class="label">Today's Bookings</div>
+    <div class="value">{{ today_bookings }}</div>
+    <div class="icon"><i class="fa-solid fa-calendar-day"></i></div>
+  </div>
+  <div class="stat">
+    <div class="label">Monthly Revenue</div>
+    <div class="value">₹{{ '%.0f'|format(monthly_revenue) }}</div>
+    <div class="icon"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+  </div>
+  <div class="stat">
+    <div class="label">Staff Members</div>
+    <div class="value">{{ staff_count }}</div>
+    <div class="icon"><i class="fa-solid fa-user-tie"></i></div>
+  </div>
+  <div class="stat">
+    <div class="label">Pending</div>
+    <div class="value">{{ pending }}</div>
+    <div class="icon"><i class="fa-solid fa-hourglass-half"></i></div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="panel-head">
+    <h3>Bookings — Last 7 Days</h3>
+  </div>
+  <canvas id="weekChart" height="90"></canvas>
+</div>
+
+<div class="panel">
+  <div class="panel-head">
+    <h3>Recent Bookings</h3>
+    <a href="{{ url_for('admin_bookings') }}" class="abtn abtn-ghost abtn-sm">View All</a>
+  </div>
+  <div class="atable-wrap">
+    <table class="atable">
+      <thead>
+        <tr><th>#</th><th>Customer</th><th>Service</th><th>Date</th><th>Time</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        {% for b in recent %}
+        <tr>
+          <td>#{{ b.id }}</td>
+          <td>{{ b.customer or b.full_name }}</td>
+          <td>{{ b.service_name }}</td>
+          <td>{{ b.booking_date }}</td>
+          <td>{{ b.booking_time }}</td>
+          <td><span class="abadge {{ b.status|lower }}">{{ b.status }}</span></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" style="text-align:center;color:#777;padding:30px">No recent bookings.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const ctx = document.getElementById('weekChart').getContext('2d');
+const grad = ctx.createLinearGradient(0,0,0,260);
+grad.addColorStop(0,'rgba(212,175,55,.7)');
+grad.addColorStop(1,'rgba(212,175,55,.05)');
+new Chart(ctx, {
+  type:'line',
+  data:{
+    labels: {{ chart_labels|tojson }},
+    datasets:[{
+      label:'Bookings',
+      data: {{ chart_data|tojson }},
+      borderColor:'#d4af37', backgroundColor:grad,
+      tension:.4, fill:true, pointBackgroundColor:'#f5d76e', pointRadius:5,
+    }]
+  },
+  options:{
+    plugins:{ legend:{ labels:{ color:'#ddd' }}},
+    scales:{
+      x:{ ticks:{ color:'#bbb' }, grid:{ color:'rgba(255,255,255,.05)' }},
+      y:{ ticks:{ color:'#bbb' }, grid:{ color:'rgba(255,255,255,.05)' }, beginAtZero:true }
+    }
+  }
+});
+</script>
+{% endblock %}

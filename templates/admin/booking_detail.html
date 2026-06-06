@@ -1,0 +1,91 @@
+{% extends 'admin/admin_base.html' %}
+{% block heading %}Appointment #{{ b.id }}{% endblock %}
+{% block content %}
+
+<div style="margin-bottom:14px">
+  <a href="{{ url_for('admin_bookings') }}" class="abtn abtn-ghost abtn-sm">
+    <i class="fa-solid fa-arrow-left"></i> Back to Bookings
+  </a>
+  <a href="{{ url_for('admin_past_bookings') }}" class="abtn abtn-ghost abtn-sm">
+    <i class="fa-solid fa-clock-rotate-left"></i> Past Appointments
+  </a>
+</div>
+
+<div class="detail-grid">
+  <!-- LEFT: customer + appointment -->
+  <div class="panel">
+    <div class="panel-head">
+      <h3><i class="fa-solid fa-user"></i> Customer</h3>
+      <span class="abadge {{ b.status|lower }}">{{ b.status }}</span>
+    </div>
+    <div class="kv">
+      <div><span>Name</span><strong>{{ b.full_name }}</strong></div>
+      <div><span>Email</span><strong>{{ b.email or '—' }}</strong></div>
+      <div><span>Phone</span><strong>{{ b.phone or '—' }}</strong></div>
+      {% if b.customer %}
+      <div><span>Account</span><strong>{{ b.customer }}</strong></div>
+      <div><span>Account Email</span><strong>{{ b.customer_email or '—' }}</strong></div>
+      <div><span>Address</span><strong>{{ b.customer_address or '—' }}</strong></div>
+      {% else %}
+      <div><span>Account</span><strong style="color:#888">Guest booking</strong></div>
+      {% endif %}
+    </div>
+
+    <div class="panel-head" style="margin-top:18px">
+      <h3><i class="fa-solid fa-calendar-check"></i> Appointment</h3>
+    </div>
+    <div class="kv">
+      <div><span>Date</span><strong>{{ b.booking_date }}</strong></div>
+      <div><span>Time</span><strong>{{ b.booking_time }}</strong></div>
+      <div><span>Booked On</span><strong>{{ b.created_at }}</strong></div>
+      <div><span>Notes</span><strong>{{ b.notes or '—' }}</strong></div>
+    </div>
+  </div>
+
+  <!-- RIGHT: service + stylist + payment -->
+  <div class="panel">
+    <div class="panel-head"><h3><i class="fa-solid fa-scissors"></i> Service</h3></div>
+    <div class="kv">
+      <div><span>Service</span><strong>{{ b.service_name or '—' }}</strong></div>
+      <div><span>Category</span><strong>{{ b.category or '—' }}</strong></div>
+      <div><span>Price</span><strong style="color:#d4af37">₹{{ b.service_price or 0 }}</strong></div>
+      <div><span>Duration</span><strong>{{ b.duration_min or '—' }} min</strong></div>
+      {% if b.service_desc %}
+      <div><span>Description</span><strong style="font-weight:400">{{ b.service_desc }}</strong></div>
+      {% endif %}
+    </div>
+
+    <div class="panel-head" style="margin-top:18px"><h3><i class="fa-solid fa-user-tie"></i> Stylist</h3></div>
+    <div style="display:flex;gap:14px;align-items:center">
+      {% if b.staff_image %}
+        <img src="{{ b.staff_image }}" style="width:60px;height:60px;border-radius:50%;object-fit:cover;border:2px solid #d4af37">
+      {% endif %}
+      <div>
+        <strong>{{ b.staff_name or 'Any available stylist' }}</strong><br>
+        <small style="color:#aaa">{{ b.specialization or '' }}</small>
+      </div>
+    </div>
+
+    <div class="panel-head" style="margin-top:18px"><h3><i class="fa-solid fa-credit-card"></i> Payment</h3></div>
+    <div class="kv">
+      <div><span>Status</span><strong><span class="abadge {{ (b.payment_status or 'pending')|lower }}">{{ b.payment_status or 'No payment' }}</span></strong></div>
+      <div><span>Amount</span><strong>₹{{ b.payment_amount or 0 }}</strong></div>
+      <div><span>Method</span><strong>{{ b.payment_method or '—' }}</strong></div>
+      <div><span>Paid At</span><strong>{{ b.paid_at or '—' }}</strong></div>
+    </div>
+  </div>
+</div>
+
+<!-- Action bar -->
+<div class="panel" style="margin-top:18px">
+  <div class="panel-head"><h3>Update Status</h3></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;padding:6px 0">
+    <a href="{{ url_for('admin_update_booking', bid=b.id, status='Accepted') }}"  class="abtn abtn-gold">Accept</a>
+    <a href="{{ url_for('admin_update_booking', bid=b.id, status='Completed') }}" class="abtn abtn-gold">Mark Completed</a>
+    <a href="{{ url_for('admin_update_booking', bid=b.id, status='Pending') }}"   class="abtn abtn-ghost">Set Pending</a>
+    <a href="{{ url_for('admin_update_booking', bid=b.id, status='Rejected') }}"  class="abtn abtn-danger">Reject</a>
+    <a href="{{ url_for('admin_update_booking', bid=b.id, status='Cancelled') }}" class="abtn abtn-danger">Cancel</a>
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends 'admin/admin_base.html' %}
+{% block heading %}Reports{% endblock %}
+{% block content %}
+
+<div class="panel">
+  <div class="panel-head">
+    <h3>Daily Bookings (Last 30 Days)</h3>
+    <button onclick="window.print()" class="abtn abtn-ghost abtn-sm"><i class="fa-solid fa-download"></i> Print / PDF</button>
+  </div>
+  <canvas id="dailyChart" height="90"></canvas>
+</div>
+
+<div class="panel">
+  <div class="panel-head"><h3>Monthly Revenue</h3></div>
+  <canvas id="monthlyChart" height="90"></canvas>
+</div>
+
+{% endblock %}
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+new Chart(document.getElementById('dailyChart'), {
+  type:'bar',
+  data:{
+    labels: {{ daily_labels|tojson }},
+    datasets:[{ label:'Bookings', data: {{ daily_data|tojson }},
+      backgroundColor:'rgba(212,175,55,.7)', borderColor:'#d4af37', borderWidth:1 }]
+  },
+  options:{
+    plugins:{ legend:{ labels:{ color:'#ddd' }}},
+    scales:{
+      x:{ ticks:{ color:'#bbb' }, grid:{ color:'rgba(255,255,255,.05)' }},
+      y:{ ticks:{ color:'#bbb' }, grid:{ color:'rgba(255,255,255,.05)' }, beginAtZero:true }
+    }
+  }
+});
+
+new Chart(document.getElementById('monthlyChart'), {
+  type:'line',
+  data:{
+    labels: {{ monthly_labels|tojson }},
+    datasets:[{ label:'Revenue (₹)', data: {{ monthly_data|tojson }},
+      borderColor:'#f5d76e', backgroundColor:'rgba(245,215,110,.18)',
+      tension:.4, fill:true, pointRadius:5 }]
+  },
+  options:{
+    plugins:{ legend:{ labels:{ color:'#ddd' }}},
+    scales:{
+      x:{ ticks:{ color:'#bbb' }, grid:{ color:'rgba(255,255,255,.05)' }},
+      y:{ ticks:{ color:'#bbb' }, grid:{ color:'rgba(255,255,255,.05)' }, beginAtZero:true }
+    }
+  }
+});
+</script>
+{% endblock %}

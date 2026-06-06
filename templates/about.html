@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% block title %}About Us - {{ site.site_name }}{% endblock %}
+{% block content %}
+
+<section class="page-head">
+  <div class="container">
+    <h1>{% if only_team %}Meet Our Stylists{% else %}Our Story{% endif %}</h1>
+    <p>{% if only_team %}Talented artists devoted to your beauty.{% else %}Crafting beauty experiences since 2010.{% endif %}</p>
+  </div>
+</section>
+
+{% if not only_team %}
+<section class="section">
+  <div class="container grid grid-2" style="align-items:center">
+    <div>
+      <span style="color:var(--gold);letter-spacing:3px;font-size:.85rem">WHO WE ARE</span>
+      <h2 style="margin:14px 0">A sanctuary of style and serenity</h2>
+      <p style="color:#cfcfcf">Founded with a vision to redefine the modern salon experience,
+        Luxury Salon & Spa blends timeless artistry with cutting-edge techniques.
+        Our team of internationally trained stylists, makeup artists and therapists
+        is committed to making every visit feel like a private retreat.</p>
+      <br>
+      <p style="color:#cfcfcf">From the moment you step inside, you're welcomed into a world
+        where attention to detail, premium products and personalized care come together.</p>
+    </div>
+    <div>
+      <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=900" style="border-radius:14px" alt="">
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:#070707">
+  <div class="container grid grid-2">
+    <div class="feature">
+      <div class="icon"><i class="fa-solid fa-bullseye"></i></div>
+      <h4>Our Mission</h4>
+      <p>To deliver world-class beauty and wellness experiences that empower confidence, one client at a time.</p>
+    </div>
+    <div class="feature">
+      <div class="icon"><i class="fa-solid fa-eye"></i></div>
+      <h4>Our Vision</h4>
+      <p>To be the most loved luxury salon brand in India — known for artistry, quality and care.</p>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section">
+  <div class="container">
+    <div class="section-title">
+      <h2>Meet The Team</h2>
+      <p>Talented hands. Caring hearts. Endless inspiration.</p>
+    </div>
+    <div class="grid grid-4">
+      {% set team = team if team is defined else [] %}
+      {% if not team %}
+        {% set team = [
+          {'name':'Viraj Patil','specialization':'Senior Hair Stylist','experience_years':8,'rating':4.9,'image':'https://tring-coin.objectstore.e2enetworks.net/tring/202106070037_GXg72aEnA9J93vdh.png'},
+          {'name':'Pratiksha Thorat','specialization':'Bridal Makeup Artist','experience_years':10,'rating':5.0,'image':'https://www.tv9marathi.com/wp-content/uploads/2024/02/Makeup-Artist-Pratiksha-Thorat-9.jpg'},
+          {'name':'Ojas Rajani','specialization':'Spa & Massage Therapist','experience_years':6,'rating':4.8,'image':'https://images.unsplash.com/photo-1607746882042-944635dfe10e?w=600'},
+          {'name':'Dr. Rinky Kapoor','specialization':'Skin & Facial Expert','experience_years':7,'rating':4.9,'image':'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600'},
+        ] %}
+      {% endif %}
+      {% for m in team %}
+      <div class="card">
+        <img src="{{ m.image }}" alt="{{ m.name }}">
+        <div class="card-body" style="text-align:center">
+          <h3>{{ m.name }}</h3>
+          <span class="cat">{{ m.specialization }}</span>
+          <p style="margin-top:10px">{{ m.experience_years }}+ Years Experience</p>
+          <div style="color:var(--gold)">
+            {% for i in range(m.rating|int) %}<i class="fa-solid fa-star"></i>{% endfor %}
+            <small style="color:#aaa">({{ m.rating }})</small>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends 'admin/admin_base.html' %}
+{% block heading %}Staff{% endblock %}
+{% block content %}
+
+<div class="panel">
+  <div class="panel-head"><h3>Add New Stylist</h3></div>
+  <form method="POST">
+    <div class="afgrid">
+      <div class="afield"><label>Name</label><input type="text" name="name" required></div>
+      <div class="afield"><label>Specialization</label><input type="text" name="specialization"></div>
+    </div>
+    <div class="afgrid">
+      <div class="afield"><label>Experience (years)</label><input type="number" name="experience_years" value="1"></div>
+      <div class="afield"><label>Rating</label><input type="number" step="0.1" max="5" name="rating" value="5.0"></div>
+    </div>
+    <div class="afgrid">
+      <div class="afield"><label>Working Hours</label><input type="text" name="working_hours" value="10:00 - 19:00"></div>
+      <div class="afield"><label>Image URL</label><input type="text" name="image" placeholder="https://..."></div>
+    </div>
+    <div class="afield"><label>Bio</label><textarea name="bio" rows="2"></textarea></div>
+    <button class="abtn abtn-gold"><i class="fa-solid fa-plus"></i> Add Stylist</button>
+  </form>
+</div>
+
+<div class="panel">
+  <div class="panel-head"><h3>Team ({{ team|length }})</h3></div>
+  <div class="atable-wrap">
+    <table class="atable">
+      <thead>
+        <tr><th>#</th><th>Photo</th><th>Name</th><th>Specialization</th><th>Experience</th><th>Rating</th><th>Hours</th><th>Action</th></tr>
+      </thead>
+      <tbody>
+        {% for s in team %}
+        <tr>
+          <td>{{ s.id }}</td>
+          <td><img src="{{ s.image or 'https://via.placeholder.com/60' }}" style="width:50px;height:50px;border-radius:50%;object-fit:cover"></td>
+          <td>{{ s.name }}</td>
+          <td>{{ s.specialization }}</td>
+          <td>{{ s.experience_years }} yrs</td>
+          <td><span style="color:#d4af37">★</span> {{ s.rating }}</td>
+          <td>{{ s.working_hours }}</td>
+          <td>
+            <a href="{{ url_for('admin_delete_staff', stid=s.id) }}"
+               onclick="return confirm('Remove stylist?')"
+               class="abtn abtn-danger abtn-sm">Remove</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}
