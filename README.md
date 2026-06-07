@@ -1,3 +1,4 @@
+
 # Luxury Salon & Spa Management System
 
 Premium full-stack salon website built with **Python (Flask) + MySQL + HTML/CSS/JS**.
@@ -120,3 +121,4 @@ Open: **http://127.0.0.1:5000**
 - **Charts:** Chart.js (CDN)
 - **Icons:** Font Awesome 6 (CDN)
 - **Fonts:** Playfair Display + Poppins (Google Fonts)
+
